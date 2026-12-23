@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>你的姓名 — Resume</title>
+  <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+@page { size: A4; margin: 8mm 14mm 8mm 14mm; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'clig' 0, 'dlig' 0;
+  font-size: 12.4px;
+  line-height: 1.30;
+  font-weight: 400;
+  color: #222;
+  background: #fff;
+}
+
+strong { font-weight: 700; }
+a { color: inherit; text-decoration: none; }
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 26px;
+  margin-bottom: 6px;
+}
+.header-copy { flex: 1 1 auto; min-width: 0; padding-top: 0; }
+.header h1 {
+  font-size: 28px;
+  line-height: 1.02;
+  letter-spacing: .04em;
+  font-weight: 700;
+  color: #111;
+}
+.header .subtitle {
+  font-size: 12px;
+  line-height: 1.28;
+  color: #555;
+  letter-spacing: .035em;
+  margin-top: 6px;
+}
+.header .contact {
+  font-size: 10.9px;
+  line-height: 1.2;
+  color: #777;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 15px;
+  margin-top: 8px;
+  white-space: nowrap;
+}
+.header .contact > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+.ci { color: #999; font-size: 10.5px; }
+.avatar {
+  width: 66px;
+  height: 84px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 2px;
+  flex: 0 0 auto;
+  margin-top: 0;
+}
+
+.top-meta { margin: 0; padding: 0; }
+.top-summary .about-text {
+  font-size: 12.2px;
+  line-height: 1.55;
+  margin: 0;
+}
+.edu-compact {
+  font-size: 11.8px;
+  line-height: 1.30;
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: .6px solid #d2d2d2;
+  color: #333;
+  white-space: nowrap;
+}
+.edu-compact strong { color: #111; }
+.edu-date { color: #777; }
+.dot { color: #bbb; padding: 0 3px; }
+
+.section { margin-top: 0; }
+.section-title {
+  font-size: 12.8px;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: .08em;
+  padding-bottom: 4px;
+  border-bottom: .55px solid #cfcfcf;
+  margin-top: 10px;
+  margin-bottom: 5px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.section-rule { display: none; }
+.entry {
+  margin-bottom: 5px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.entry-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111;
+}
+.entry-date {
+  font-size: 10.55px;
+  color: #999;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.entry-sub {
+  font-size: 10.7px;
+  color: #888;
+  margin-top: 2px;
+  margin-bottom: 3px;
+}
+.entry-segment {
+  font-size: 11.6px;
+  line-height: 1.30;
+  margin-bottom: 2px;
+}
+.body-label { font-weight: 700; }
+.entry-list {
+  list-style: decimal;
+  margin: 2px 0;
+  padding-left: 1.35em;
+}
+.entry-list li {
+  font-size: 11.6px;
+  line-height: 1.30;
+  margin-bottom: 1px;
+  padding-left: .08em;
+}
+
+.bottom-grid {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  margin-top: 4px;
+}
+.bottom-grid > .section:first-child { flex: 1.45 1 0; }
+.bottom-grid > .section:last-child { flex: 1 1 0; }
+.bottom-grid .section-title { margin-top: 6px; margin-bottom: 5px; }
+.bottom-grid .entry { margin-bottom: 4px; }
+.bottom-grid .entry-title { font-size: 12.1px; }
+.bottom-grid .entry-date { font-size: 10px; }
+.bottom-grid .entry-segment,
+.bottom-grid .skill-row { font-size: 11.3px; line-height: 1.44; }
+.bottom-grid .skill-row { margin-bottom: 4px; }
+.header .intent {
+  font-size: 11.5px;
+  line-height: 1.25;
+  color: #333;
+  margin-top: 5px;
+  font-weight: 600;
+  letter-spacing: .025em;
+}
+.header .subtitle { margin-top: 4px; }
+.project-link { font-size: 10.4px; font-weight: 400; color: #666; }
+.awards .entry-segment { font-size: 11.25px; line-height: 1.5; margin-bottom: 5px; }
+.entry-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 18px;
+  margin-top: 1px;
+}
+.entry-col { min-width: 0; }
+
+@media print {
+  body { padding: 0; max-width: 100%; }
+}
+
+.entry-with-logo { display: flex; align-items: center; gap: 9px; }
+.entry-logo-badge {
+  height: 32px;
+  width: 32px;
+  object-fit: contain;
+  border-radius: 2.5px;
+  flex: 0 0 auto;
+}
+.entry-company {
+  font-size: 10.7px;
+  line-height: 1.30;
+  color: #222;
+  margin-top: 2px;
+  margin-bottom: 4px;
+}
+.entry-text-col { flex: 1 1 auto; min-width: 0; }
+.entry-title a { display: inline-block; font-size: 12px; text-decoration: none; margin-left: 3px; color: #555; }
+
+.entry-title a.project-link{display:inline-flex;align-items:center;justify-content:center;width:11px;height:11px;margin-left:3px;color:#777;text-decoration:none;vertical-align:baseline}
+.project-link svg{display:block}
+
+@media screen {
+  html { background: #eee; padding: 20px 0; }
+  body { max-width: 210mm; min-height: 297mm; margin: auto; padding: 8mm 14mm; }
+}
+@media screen and (max-width: 720px) {
+  html { padding: 0; }
+  body { padding: 20px; }
+  .header .contact { flex-wrap: wrap; gap: 6px 12px; }
+  .edu-compact { white-space: normal; }
+  .entry-cols { grid-template-columns: 1fr; }
+  .entry-header { flex-wrap: wrap; gap: 3px 10px; }
+}
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-copy"><h1>你的姓名</h1><div class="intent">目标岗位 · 方向一 · 方向二</div><div class="contact"><span><span class="ci">✉</span> <a href="mailto:name@example.com" style="color:inherit">name@example.com</a></span><span><span class="ci">✆</span> <a href="tel:1XX XXXX XXXX" style="color:inherit">1XX XXXX XXXX</a></span><span><span class="ci">⚲</span> 所在城市</span></div></div>
+  </div>
+  <div class="top-meta"><div class="top-summary"></div><div class="edu-compact"><strong>学校全称 / 联合培养院校</strong> <span class="dot">｜</span> 学位与专业（方向）· 与岗位有关的补充信息 <span class="dot">｜</span> <span class="edu-date">2024.09 – 2028.06</span></div></div>
+  <div class="section"><div class="section-title">实习与创业经历</div><hr class="section-rule"><div class="entry"><div class="entry-header"><span class="entry-title"><strong>岗位名称 · 公司全称及部门</strong></span><span class="entry-date">2026.07 – 至今</span></div><div class="entry-sub">产品方向、核心职责、协作对象</div><div class="entry-segment"><ol class="entry-list"><li><strong>交付核心产品</strong>：原来「谁」在「什么场景」要反复「做什么」。我负责「具体环节」，把流程改成「用户做一步，系统如何回应」，上线后「谁在用」，在「统计周期」记录到 <strong>「使用量及单位」</strong>。</li><li><strong>改进使用体验</strong>：从「观察或反馈」发现「原方案哪里行不通」，把「旧做法」改成「新做法」，保留「需要人决定的部分」。写清 <strong>「交付或采纳情况」</strong>。</li><li><strong>评测改版效果</strong>：围绕「容易出错的场景」设计「可复现任务」，对比「两个版本」，从「失败样本」定位「原因」，据此调整「具体行为」。写清 <strong>「在哪组样本上得到什么结论」</strong>。</li></ol></div></div>
+<div class="entry"><div class="entry-header"><span class="entry-title"><strong>岗位名称 · 第二家公司及部门</strong></span><span class="entry-date">2026.03 – 2026.06</span></div><div class="entry-sub">业务场景、产品设计、效果评测</div><div class="entry-segment"><ol class="entry-list"><li><strong>把业务要求变成验收任务</strong>：与「使用方」梳理「真实问题」，从「原始材料」选出「需要验证的任务」。本人承担「方案、实现或验收中的具体部分」，最终 <strong>「交付物和验收范围」</strong>。</li><li><strong>处理一次失败</strong>：复现「一个用户遇到的问题」，发现「出错原因」，调整「具体步骤」。写明「如何复测、哪些问题仍然存在」。</li></ol></div></div>
+<div class="entry"><div class="entry-header"><span class="entry-title"><strong>担任职务 · 创业团队或机构全称</strong></span><span class="entry-date">2025.06 – 2026.02</span></div><div class="entry-sub">需求调研、原型设计、团队推进</div><div class="entry-segment"><ol class="entry-list"><li><strong>走访目标用户</strong>：跟随「用户」完成「一项真实任务」，观察到「卡住的环节」。据此决定先做「功能」，暂缓「另一项功能」。</li><li><strong>推进试用</strong>：我负责「具体分工」，与「参与者」完成「可用版本」，在 <strong>「真实试用范围」</strong> 收到「反馈」，据此改了「哪一步」。</li></ol></div></div></div><div class="section"><div class="section-title">项目经历</div><hr class="section-rule"><div class="entry"><div class="entry-header"><span class="entry-title"><strong>项目 A · 一句话说清谁用它做什么</strong></span><span class="entry-date">2026.01 – 至今</span></div><div class="entry-sub">产品设计、用户研究、交互设计</div><div class="entry-segment"><ol class="entry-list"><li><strong>根据研究改变方向</strong>：原先以为「用户需要什么」，经过 <strong>「方法、样本量与单位」</strong>，发现「具体场景里更重要的问题」。因此从「原方案」转向「新方案」。</li><li><strong>设计核心交互</strong>：用户「做什么」，系统「如何反馈」，用户再「怎样完成任务」。独立完成「负责的部分」，与「协作者」完成「其余部分」。目前做到 <strong>「可核实的阶段」</strong>。</li></ol></div></div>
+<div class="entry"><div class="entry-header"><span class="entry-title"><strong>项目 B · 产品名称与用途</strong></span><span class="entry-date">2025.09 – 2026.03</span></div><div class="entry-sub">产品策划、原型开发、可用性测试</div><div class="entry-segment"><ol class="entry-list"><li><strong>解决关键障碍</strong>：「谁」原来需要「费力的操作」，我将它改成「更容易完成的动作」，并在「条件」下让用户保留「选择权」。</li><li><strong>验证设计取舍</strong>：比较「两种方案」时观察到「具体差异」，决定「保留或删掉什么」。附上 <strong>「获奖版本、主办方与奖名」</strong>。</li></ol></div></div><div class="entry-cols"><div class="entry-col"><div class="entry"><div class="entry-header"><span class="entry-title"><strong>项目 C · 交互原型</strong> <a class="project-link" href="https://example.com/prototype" aria-label="查看项目"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></span><span class="entry-date">2026.08</span></div><div class="entry-sub">体验设计、原型验证</div><div class="entry-segment"><ol class="entry-list"><li><strong>设计关键动作</strong>：让「用户」通过「简单动作」开始「原来很难启动的任务」。</li><li><strong>完成原型</strong>：我负责「交互环节」，交付 <strong>「可演示的成果」</strong>。</li></ol></div></div></div><div class="entry-col"><div class="entry"><div class="entry-header"><span class="entry-title"><strong>项目 D · 上线产品</strong> <a class="project-link" href="https://example.com/product" aria-label="查看项目"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></span><span class="entry-date">2025.07 – 至今</span></div><div class="entry-sub">独立开发、社群运营</div><div class="entry-segment"><ol class="entry-list"><li><strong>上线并运营</strong>：为「人群」解决「实际问题」，在「时间范围」获得 <strong>「访客或使用次数」</strong>。</li><li><strong>推动合作</strong>：与「合作方」开展「具体活动」，为「用户」提供「可核实的权益」。</li></ol></div></div></div></div></div><div class="bottom-grid"><div class="section"><div class="section-title">产品与商业交付</div><hr class="section-rule"><div class="entry"><div class="entry-header"><span class="entry-title"><strong>交付项目 · 客户类型与产品用途</strong></span><span class="entry-date">2025.04 – 2025.07</span></div><div class="entry-segment"><strong class="body-label">交付实际业务流程</strong>：负责「具体分工」，把「原有工作」改为「发起 → 处理 → 复核 → 交付」。目前 <strong>「谁在何种范围内使用」</strong>。</div></div></div></div>
+</body>
+</html>
